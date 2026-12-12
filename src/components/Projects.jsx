@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 // To add a project, add an entry here. Images live in public/projects/.
 const projects = [
   {
-    name: "PitchView",
+    name: "Pitch View",
     tagline: "Soccer game state from broadcast video",
-    image: "/projects/pitchview.jpg",
-    imageAlt: "PitchView output: players masked in team colours with name tags and a pitch radar",
+    image: "/projects/pitchview.webp",
+    imageAlt: "Pitch View output: players masked in team colours with name tags and a pitch radar",
     description:
       "Turns broadcast soccer video into every player's team, role, jersey number, and position on the pitch, frame by frame. SAM 3.1 tracking plus three models I fine-tuned: an RF-DETR detector, a PARSeq jersey reader, and pitch calibration.",
     stats: [
@@ -21,11 +21,11 @@ const projects = [
     ],
   },
   {
-    name: "FilingFigures",
+    name: "Filing Figures",
     tagline: "A fine-tuned small LLM that reads 10-K filings",
-    image: "/projects/filing-figures.png",
+    image: "/projects/filing-figures.webp",
     imagePosition: "top",
-    imageAlt: "FilingFigures results viewer: accuracy and cost of six models on the test set",
+    imageAlt: "Filing Figures results viewer: accuracy and cost of six models on the test set",
     description:
       "Fine-tuned Qwen3.5-4B to extract 12 financial figures from SEC 10-K filings, scored against each company's own XBRL data. It beats Qwen3.5-397B on mid-size companies it never saw. The six-figure version runs in 4-bit for $0.07 per 1,000 filings, about 400x cheaper than Opus.",
     stats: [
@@ -155,6 +155,7 @@ export const Projects = () => {
                     {p.links.map((l) => (
                       <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
                         <span className="label">{l.label}</span>
+                        <span className="sr-only"> for {p.name}</span>
                         <span className="arrow" aria-hidden="true">
                           ↗
                         </span>

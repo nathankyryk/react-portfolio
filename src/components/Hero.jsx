@@ -1,8 +1,15 @@
 import { motion } from "framer-motion";
+import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { PitchArt } from "./PitchArt";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+const fadeIn = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.9, ease: "easeOut" } },
 };
 
 export const Hero = () => {
@@ -14,6 +21,7 @@ export const Hero = () => {
         animate="animate"
         transition={{ staggerChildren: 0.08, delayChildren: 0.1 }}
       >
+        <div className="hero-text">
         {/* One span per letter for the hover ripple; screen readers get the aria-label. */}
         <motion.h1 variants={fadeInUp} className="hero-name" aria-label="Nathan Kyryk">
           {"Nathan Kyryk".split("").map((ch, i) =>
@@ -56,7 +64,7 @@ export const Hero = () => {
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <i className="fab fa-github" aria-hidden="true"></i>
+              <GitHubIcon />
             </a>
             <a
               href="https://www.linkedin.com/in/nathan-kyryk/"
@@ -64,9 +72,14 @@ export const Hero = () => {
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             >
-              <i className="fab fa-linkedin" aria-hidden="true"></i>
+              <LinkedInIcon />
             </a>
           </span>
+        </motion.div>
+        </div>
+
+        <motion.div className="hero-art" variants={fadeIn}>
+          <PitchArt />
         </motion.div>
       </motion.div>
     </section>

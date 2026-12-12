@@ -3,6 +3,7 @@ import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Projects } from "./components/Projects";
 import { Contact } from "./components/Contact";
+import { GitHubIcon, LinkedInIcon } from "./components/Icons";
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import emailjs from "@emailjs/browser";
@@ -16,8 +17,11 @@ function App() {
     // reducedMotion="user": no fade-ins for visitors who turned animations off.
     <MotionConfig reducedMotion="user">
       <div className="app">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <Navbar />
-        <main>
+        <main id="main">
           <Hero />
           <Projects />
           <Contact />
@@ -32,7 +36,7 @@ function App() {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
               >
-                <i className="fab fa-github" aria-hidden="true"></i>
+                <GitHubIcon />
               </a>
               <a
                 href="https://www.linkedin.com/in/nathan-kyryk/"
@@ -40,7 +44,7 @@ function App() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
               >
-                <i className="fab fa-linkedin" aria-hidden="true"></i>
+                <LinkedInIcon />
               </a>
             </div>
           </div>

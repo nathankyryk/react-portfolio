@@ -11,11 +11,14 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps anchor jumps and keyboard focus clear of the fixed navbar. */
+  scroll-padding-top: var(--nav-h);
   /* Everything is sized in rem, so the page scales with the screen: on
      wide screens the root size is a fixed share of the width (18px at
      2560px, 27px at 3840px), so 1440p and 4K look the same, just sharper.
-     Below ~2290px it stays at 16px so text stays readable. */
-  font-size: max(16px, 0.7vw);
+     Below that it stays at the browser's font size (16px unless the
+     visitor set it larger), so text stays readable. */
+  font-size: max(100%, 0.7vw);
 }
 
 @media (prefers-reduced-motion: reduce) {

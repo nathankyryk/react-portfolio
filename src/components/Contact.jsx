@@ -106,14 +106,13 @@ export const Contact = () => {
             <button className="btn btn-primary" type="submit" disabled={formStatus.submitting}>
               {formStatus.submitting ? "Sending..." : "Send message"}
             </button>
-            {formStatus.message && (
-              <p
-                className={`form-status ${formStatus.success ? "success" : "error"}`}
-                role="status"
-              >
-                {formStatus.message}
-              </p>
-            )}
+            {/* Always in the page, so screen readers announce the text when it changes. */}
+            <p
+              className={`form-status ${formStatus.success ? "success" : "error"}`}
+              role="status"
+            >
+              {formStatus.message}
+            </p>
           </div>
         </motion.form>
       </motion.div>
