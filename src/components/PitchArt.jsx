@@ -12,9 +12,14 @@ const CRIMSON = [
   [8, -12, 5, 1],
   [12, 10, 5, 2],
   [28, -25, 6, 0],
-  [31, 22, 7, -1],
+  [31, 22, 6, -3],
   [34, 3, 5, -2],
 ];
+
+// The winger at the bottom right carries the ball: it sits a few metres ahead of
+// the player along its run, toward the corner of the box, and moves with it.
+const CARRIER = 9;
+const BALL_AHEAD = 3.2;
 
 const CREAM = [
   [49, 2, 0, 1],
@@ -30,13 +35,12 @@ const CREAM = [
   [5, 9, 0, 2],
 ];
 
-const BALL = [29.6, 20.6];
-
 // Penalty arcs meet the box edge 7.31 m either side of the centre line.
 const ARC_Y = 7.31;
 
-const Player = ({ p, i, team }) => {
+const Player = ({ p, i, team, ball = false }) => {
   const [x, y, dx, dy] = p;
+  const run = Math.hypot(dx, dy);
   // Each player drifts a little along its run, on its own clock.
   const style = {
     "--dx": `${dx * 0.3}px`,
@@ -48,6 +52,14 @@ const Player = ({ p, i, team }) => {
     <g className={`player ${team}`} style={style}>
       {(dx !== 0 || dy !== 0) && <line className="trail" x1={x - dx} y1={y - dy} x2={x} y2={y} />}
       <circle cx={x} cy={y} r={1.3} />
+      {ball && (
+        <circle
+          className="ball"
+          cx={x + (dx / run) * BALL_AHEAD}
+          cy={y + (dy / run) * BALL_AHEAD}
+          r={0.7}
+        />
+      )}
     </g>
   );
 };
@@ -79,8 +91,7 @@ export const PitchArt = () => (
       <Player key={`b${i}`} p={p} i={i + 11} team="away" />
     ))}
     {CRIMSON.map((p, i) => (
-      <Player key={`a${i}`} p={p} i={i} team="home" />
+      <Player key={`a${i}`} p={p} i={i} team="home" ball={i === CARRIER} />
     ))}
-    <circle className="ball" cx={BALL[0]} cy={BALL[1]} r={0.7} />
   </svg>
 );
